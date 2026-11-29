@@ -2,7 +2,7 @@ import { useState, type FormEvent } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import confetti from 'canvas-confetti';
 import { ArrowRight, Check, LoaderCircle } from 'lucide-react';
-import { AGE_OPTIONS, CAMPUS_OPTIONS, ENQUIRY_ENDPOINT } from '../data/site';
+import { AGE_OPTIONS, ENQUIRY_ENDPOINT } from '../data/site';
 import type { CampusChoice } from './EnquiryContext';
 import { EASE } from './motion';
 
@@ -120,22 +120,6 @@ export function EnquiryForm({ initialCampus = 'not-sure' }: { initialCampus?: Ca
         <Err k="phone" />
       </div>
 
-      <fieldset>
-        <legend className="mb-2 pl-1 text-[11px] font-semibold uppercase tracking-widest text-ink-soft">Interested campus</legend>
-        <div className="grid gap-2 sm:grid-cols-3">
-          {CAMPUS_OPTIONS.map((o) => {
-            const on = v.campus === o.value;
-            return (
-              <label key={o.value} className={`relative cursor-pointer rounded-2xl border px-4 py-3 transition focus-within:ring-4 focus-within:ring-wm/20 ${on ? 'border-transparent text-white' : 'border-ink/10 bg-white/70 hover:bg-white'}`}>
-                {on && <motion.span layoutId={`campus-pill-${initialCampus}`} className="absolute inset-0 rounded-2xl bg-wm" transition={{ type: 'spring', stiffness: 400, damping: 30 }} />}
-                <input type="radio" name="campus" value={o.value} checked={on} onChange={() => set('campus', o.value)} className="sr-only" />
-                <span className="relative block font-display text-lg font-semibold leading-tight">{o.label}</span>
-                <span className={`relative block text-xs ${on ? 'text-white/80' : 'text-ink-soft'}`}>{o.sub}</span>
-              </label>
-            );
-          })}
-        </div>
-      </fieldset>
 
       <fieldset>
         <legend className="mb-2 pl-1 text-[11px] font-semibold uppercase tracking-widest text-ink-soft">Child’s age (years)</legend>

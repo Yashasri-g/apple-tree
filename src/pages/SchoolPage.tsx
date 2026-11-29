@@ -11,6 +11,7 @@ import { SchoolGallery } from '../components/school/SchoolGallery';
 import { SchoolEnquirySection } from '../components/school/SchoolEnquirySection';
 import { SchoolFooter } from '../components/school/SchoolFooter';
 import { BranchComingSoonPage } from '../components/school/BranchComingSoonPage';
+import { MessageCircle } from 'lucide-react';
 import { useEnquiry } from '../components/EnquiryContext';
 import { useSeo } from '../lib/seo';
 
@@ -100,7 +101,7 @@ export function SchoolPage() {
   };
 
   return (
-    <div className="min-h-screen bg-white text-ink flex flex-col justify-between selection:bg-leaf/20 selection:text-ink">
+    <div className="font-ui min-h-screen bg-white text-ink flex flex-col justify-between selection:bg-leaf/20 selection:text-ink">
       {/* 1. School Header (Respective Logo & Exact Menu Items) */}
       <SchoolNav
         school={school}
@@ -153,6 +154,16 @@ export function SchoolPage() {
         onOpenEnquiry={handleOpenEnquiry}
       />
 
+
+      {/* Always-visible CTA */}
+      <button
+        onClick={handleOpenEnquiry}
+        className="fixed bottom-5 right-5 z-40 inline-flex cursor-pointer items-center gap-2 rounded-full px-5 py-3.5 text-sm font-semibold text-white shadow-xl transition hover:-translate-y-0.5"
+        style={{ background: school.theme.primaryColor }}
+      >
+        <MessageCircle className="h-4 w-4" />
+        Enquire
+      </button>
     </div>
   );
 }

@@ -1,6 +1,7 @@
 import { motion } from 'framer-motion';
-import { ArrowRight, MapPin, Star, ShieldCheck, HeartHandshake, Sparkles, Phone, Award } from 'lucide-react';
+import { ArrowRight, Phone, Star, ShieldCheck } from 'lucide-react';
 import type { SchoolSiteData } from '../../data/schoolsData';
+import { Hills } from './ui';
 
 interface SchoolHeroProps {
   school: SchoolSiteData;
@@ -9,145 +10,104 @@ interface SchoolHeroProps {
 }
 
 export function SchoolHero({ school, onOpenEnquiry, onExploreClasses }: SchoolHeroProps) {
-  const isApple = school.id === 'apple-school-pragathi-nagar';
+  const p = school.theme.primaryColor;
+  const imgs = school.galleryImages;
+  const big = imgs[0]?.url;
+  const a = imgs[1]?.url;
+  const b = imgs[2]?.url;
 
   return (
-    <section id="home" className="relative pt-32 sm:pt-40 pb-16 sm:pb-24 px-5 sm:px-8 overflow-hidden bg-[#FAF6EE]">
-      <div className="mx-auto max-w-7xl">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-          {/* Left Column: Brand Copy & Actions */}
-          <div className="lg:col-span-7 space-y-6 text-left">
-            {/* Eyebrow */}
-            <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-sm text-ink-soft">
-              <span
-                className="inline-flex items-center gap-2 font-semibold uppercase tracking-[0.14em] text-xs"
-                style={{ color: school.theme.primaryColor }}
-              >
-                <Award className="h-3.5 w-3.5" />
-                {school.heritageBadge}
+    <section id="home" className="relative overflow-hidden pt-28 sm:pt-36" style={{ background: school.theme.softBg }}>
+      {/* soft floating blobs */}
+      <motion.div
+        aria-hidden
+        animate={{ y: [0, -10, 0] }}
+        transition={{ repeat: Infinity, duration: 7, ease: 'easeInOut' }}
+        className="pointer-events-none absolute -right-20 top-20 h-72 w-72 rounded-full bg-[#F8C24A] sm:right-10 sm:h-96 sm:w-96"
+      />
+
+      <div className="relative mx-auto grid max-w-7xl items-center gap-10 px-5 pb-16 sm:px-8 lg:grid-cols-12 lg:pb-24">
+        <div className="lg:col-span-6">
+          <motion.p
+            initial={{ opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            className="inline-flex items-center gap-2 rounded-full bg-white px-4 py-1.5 text-xs font-semibold shadow-sm"
+            style={{ color: p }}
+          >
+            <span className="h-2 w-2 rounded-full bg-[#F45B65]" /> Admissions open · 2026-27
+          </motion.p>
+
+          <motion.h1
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, delay: 0.05 }}
+            className="mt-5 font-story text-5xl font-semibold leading-[1.05] tracking-tight text-ink sm:text-6xl lg:text-7xl"
+          >
+            Where little <br />
+            ones <em className="font-medium italic" style={{ color: '#E8383D', fontVariationSettings: '"SOFT" 100, "WONK" 1' }}>bloom.</em>
+          </motion.h1>
+
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, delay: 0.15 }}
+            className="mt-8 flex flex-wrap items-center gap-3"
+          >
+            <button
+              onClick={onOpenEnquiry}
+              className="inline-flex cursor-pointer items-center gap-2 rounded-full px-7 py-4 text-base font-semibold text-white shadow-lg transition hover:-translate-y-0.5 hover:shadow-xl"
+              style={{ background: p }}
+            >
+              Book a visit <ArrowRight className="h-4 w-4" />
+            </button>
+            <button
+              onClick={onExploreClasses}
+              className="cursor-pointer rounded-full bg-white px-6 py-4 text-base font-semibold text-ink shadow-sm transition hover:-translate-y-0.5"
+            >
+              Our classes
+            </button>
+            <a href={`tel:${school.contact.phone}`} aria-label="Call us" className="grid h-14 w-14 place-items-center rounded-full bg-white shadow-sm transition hover:-translate-y-0.5">
+              <Phone className="h-5 w-5" style={{ color: p }} />
+            </a>
+          </motion.div>
+
+          <div className="mt-10 flex flex-wrap gap-3">
+            {[
+              { icon: <span className="font-story text-lg font-semibold">13+</span>, label: 'Years' },
+              { icon: <Star className="h-4 w-4 fill-[#F4B740] text-[#F4B740]" />, label: `${school.rating?.score ?? 4.6} Google` },
+              { icon: <ShieldCheck className="h-4 w-4 text-[#3FB0A5]" />, label: 'CCTV safe' },
+            ].map((c) => (
+              <span key={c.label} className="inline-flex items-center gap-2 rounded-full bg-white px-4 py-2 text-sm font-medium text-ink shadow-sm">
+                {c.icon}
+                {c.label}
               </span>
-              <span className="flex items-center gap-1.5">
-                <MapPin className="h-3.5 w-3.5" />
-                {school.contact.area}, Nizamabad
-              </span>
-              {school.rating && (
-                <span className="flex items-center gap-1.5">
-                  <Star className="h-3.5 w-3.5 fill-amber-400 text-amber-400" />
-                  {school.rating.score} · {school.rating.source}
-                </span>
-              )}
-            </div>
-
-            {/* School Main Headline */}
-            <motion.h1
-              initial={{ opacity: 0, y: 15 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6 }}
-              className="font-display text-4xl sm:text-5xl md:text-6xl font-semibold text-ink tracking-tight leading-[1.1]"
-            >
-              {school.heroHeadline}
-            </motion.h1>
-
-            {/* Subheadline */}
-            <motion.p
-              initial={{ opacity: 0, y: 15 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.1 }}
-              className="text-base sm:text-lg text-ink-soft leading-relaxed max-w-xl"
-            >
-              {school.heroSubheadline}
-            </motion.p>
-
-            {/* CTAs */}
-            <motion.div
-              initial={{ opacity: 0, y: 15 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.2 }}
-              className="pt-2 flex flex-wrap items-center gap-3.5"
-            >
-              <button
-                onClick={onOpenEnquiry}
-                className="px-7 py-3.5 rounded-full font-body text-base font-semibold text-white shadow-sm hover:opacity-90 transition-all cursor-pointer flex items-center gap-2"
-                style={{ backgroundColor: school.theme.primaryColor }}
-              >
-                <span>Admissions Open (2026-27)</span>
-                <ArrowRight className="h-4 w-4" />
-              </button>
-
-              <button
-                onClick={onExploreClasses}
-                className="px-6 py-3.5 rounded-full font-body text-base font-semibold text-ink bg-white hover:bg-black/5 border border-ink/10 transition-all cursor-pointer"
-              >
-                Explore Classes
-              </button>
-
-              <a
-                href={`tel:${school.contact.phone}`}
-                className="inline-flex items-center gap-1.5 px-4 py-3 rounded-full text-sm font-semibold text-ink-soft hover:text-ink transition-colors"
-              >
-                <Phone className="h-4 w-4 text-leaf-deep" />
-                <span>{school.contact.phone}</span>
-              </a>
-            </motion.div>
-
-            {/* Key Trust Badges */}
-            <div className="pt-6 border-t border-ink/10 grid grid-cols-3 gap-4 text-left">
-              <div className="space-y-0.5">
-                <div className="flex items-center gap-1.5 text-xs font-bold text-ink">
-                  <ShieldCheck className="h-4 w-4 text-leaf-deep" />
-                  <span>100% Safe</span>
-                </div>
-                <p className="text-[11px] text-ink-soft">24/7 CCTV &amp; Child Safe</p>
-              </div>
-
-              <div className="space-y-0.5">
-                <div className="flex items-center gap-1.5 text-xs font-bold text-ink">
-                  <HeartHandshake className="h-4 w-4 text-wm" />
-                  <span>10:1 Ratio</span>
-                </div>
-                <p className="text-[11px] text-ink-soft">Individual Toddler Care</p>
-              </div>
-
-              <div className="space-y-0.5">
-                <div className="flex items-center gap-1.5 text-xs font-bold text-ink">
-                  <Sparkles className="h-4 w-4 text-amber-500" />
-                  <span>13+ Years</span>
-                </div>
-                <p className="text-[11px] text-ink-soft">Montessori Heritage</p>
-              </div>
-            </div>
-          </div>
-
-          {/* Right Column: Hero Visual Card */}
-          <div className="lg:col-span-5 relative">
-            <div className="relative mx-auto max-w-md">
-              <div className="relative overflow-hidden rounded-3xl bg-white p-2 shadow-lg border border-ink/5">
-                <div className="relative aspect-[4/5] rounded-[1.25rem] overflow-hidden bg-cream">
-                  <img
-                    src={
-                      isApple
-                        ? 'https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&fit=crop&w=1000&q=80'
-                        : 'https://images.unsplash.com/photo-1502086223501-7ea6ecd79368?auto=format&fit=crop&w=1000&q=80'
-                    }
-                    alt={`${school.name} classroom joy`}
-                    className="h-full w-full object-cover"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
-
-                  <div className="absolute bottom-5 left-5 right-5 text-white">
-                    <span className="text-[11px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-white/20 backdrop-blur-md">
-                      {school.branchName}
-                    </span>
-                    <h3 className="font-display font-bold text-lg sm:text-xl text-white mt-1.5">
-                      {school.tagline}
-                    </h3>
-                  </div>
-                </div>
-              </div>
-            </div>
+            ))}
           </div>
         </div>
+
+        {/* Photo collage */}
+        <div className="relative lg:col-span-6">
+          <motion.div
+            initial={{ opacity: 0, scale: 0.94 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 0.8, delay: 0.1 }}
+            className="relative mx-auto grid max-w-xl grid-cols-5 grid-rows-5 gap-3 sm:gap-4"
+            style={{ aspectRatio: '1 / 1' }}
+          >
+            <img src={big} alt="" className="col-span-3 row-span-5 h-full w-full rounded-[2rem] object-cover shadow-xl" style={{ borderTopLeftRadius: '40% 18%' }} />
+            <img src={a} alt="" className="col-span-2 row-span-3 h-full w-full rounded-[2rem] object-cover shadow-lg" />
+            <img src={b} alt="" className="col-span-2 row-span-2 h-full w-full rounded-full object-cover shadow-lg" />
+          </motion.div>
+          <motion.div
+            animate={{ y: [0, -8, 0] }}
+            transition={{ repeat: Infinity, duration: 3.6, ease: 'easeInOut' }}
+            className="absolute -left-2 bottom-8 grid h-20 w-20 place-items-center rounded-full bg-[#F45B65] text-center font-story text-xs font-semibold leading-tight text-white shadow-xl sm:-left-6 sm:h-24 sm:w-24 sm:text-sm"
+          >
+            {school.id === 'appletree-school' ? (<>Since<br />2013</>) : (<>AppleTree<br />family</>)}
+          </motion.div>
+        </div>
       </div>
+      <Hills back={school.theme.accentColor} front="#ffffff" />
     </section>
   );
 }

@@ -86,7 +86,7 @@ export function SchoolNav({
                   className="h-11 sm:h-12 w-auto object-contain"
                 />
                 <div className="flex flex-col">
-                  <span className="font-display font-semibold text-sm sm:text-base text-ink leading-tight group-hover:text-leaf-deep transition-colors">
+                  <span className="font-story font-semibold text-sm sm:text-base text-ink leading-tight group-hover:text-leaf-deep transition-colors">
                     {school.name}
                   </span>
                   <span className="text-[11px] font-medium text-ink-soft flex items-center gap-1">
@@ -225,7 +225,7 @@ export function SchoolNav({
                   <div className="flex items-center gap-2.5">
                     <img src={school.logo} alt={school.name} className="h-10 w-auto object-contain" />
                     <div>
-                      <div className="font-display font-bold text-sm text-ink">{school.name}</div>
+                      <div className="font-story font-bold text-sm text-ink">{school.name}</div>
                       <div className="text-[11px] text-ink-soft">{school.branchName}</div>
                     </div>
                   </div>

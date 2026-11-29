@@ -1,105 +1,84 @@
-import { CheckCircle2, Sparkles, Building2 } from 'lucide-react';
+import { Trees, Shapes, Tv, Coffee, Shield, Smile, Sun, Waves, Sparkles, ArrowRight, type LucideIcon } from 'lucide-react';
 import type { SchoolSiteData } from '../../data/schoolsData';
+import { HUES, Reveal, SectionHead } from './ui';
+
+const ICONS: Record<string, LucideIcon> = { Trees, Shapes, Tv, Coffee, Shield, Smile, Sun, Waves };
 
 interface SchoolAboutProps {
   school: SchoolSiteData;
-  onOpenEnquiry?: () => void;
+  onOpenEnquiry: () => void;
 }
 
 export function SchoolAbout({ school, onOpenEnquiry }: SchoolAboutProps) {
+  const imgs = school.galleryImages;
+  const stats = [
+    { n: '13+', l: 'Years' },
+    { n: '1500+', l: 'Alumni' },
+    { n: `${school.rating?.score ?? 4.6}★`, l: 'Google' },
+  ];
+
   return (
-    <section id="about" className="py-16 sm:py-24 px-5 sm:px-8 bg-white text-left">
-      <div className="mx-auto max-w-7xl space-y-16">
-        {/* About Campus Story */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-          <div className="lg:col-span-7 space-y-5">
-            <div className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-leaf-deep px-3 py-1 rounded-full bg-leaf/10">
-              <Sparkles className="h-3.5 w-3.5" />
-              <span>About Our Campus</span>
+    <section id="about" className="bg-white px-5 pb-20 pt-4 sm:px-8 sm:pb-28">
+      <div className="mx-auto max-w-7xl">
+        <SectionHead word="Our story" title="Rooted in trust" />
+
+        {/* Story: photo strip + numbers */}
+        <div className="mt-12 grid items-center gap-8 lg:grid-cols-12">
+          <Reveal className="lg:col-span-7">
+            <div className="grid grid-cols-3 gap-3 sm:gap-4">
+              <img src={imgs[3]?.url} alt="" loading="lazy" className="col-span-2 row-span-2 h-full w-full rounded-[2rem] object-cover shadow-lg" />
+              <img src={imgs[4]?.url} alt="" loading="lazy" className="aspect-square w-full rounded-[2rem] object-cover shadow-md" />
+              <img src={imgs[5]?.url} alt="" loading="lazy" className="aspect-square w-full rounded-full object-cover shadow-md" />
             </div>
+          </Reveal>
 
-            <h2 className="font-display text-3xl sm:text-4xl font-semibold text-ink tracking-tight">
-              {school.aboutStory.headline}
-            </h2>
-
-            <div className="space-y-4 text-sm sm:text-base text-ink-soft leading-relaxed">
-              {school.aboutStory.paragraphs.map((p, i) => (
-                <p key={i}>{p}</p>
+          <div className="space-y-4 lg:col-span-5">
+            <div className="grid grid-cols-3 gap-3">
+              {stats.map((s, i) => (
+                <Reveal key={s.l} delay={i * 0.08}>
+                  <div className="rounded-3xl p-4 text-center" style={{ background: `${HUES[i]}1f` }}>
+                    <div className="font-story text-3xl font-semibold sm:text-4xl" style={{ color: HUES[i] }}>{s.n}</div>
+                    <div className="mt-0.5 text-xs font-medium text-ink-soft">{s.l}</div>
+                  </div>
+                </Reveal>
               ))}
             </div>
-
-            <div className="space-y-2 pt-2">
-              {school.aboutStory.keyPoints.map((kp, i) => (
-                <div key={i} className="flex items-start gap-2.5 text-xs sm:text-sm text-ink font-medium">
-                  <CheckCircle2 className="h-4 w-4 text-leaf-deep shrink-0 mt-0.5" />
-                  <span>{kp}</span>
-                </div>
+            <ul className="space-y-2.5">
+              {['Play-based Montessori', 'Safe, CCTV-watched campus', 'Warm, trained teachers'].map((k, i) => (
+                <li key={k} className="flex items-center gap-3 rounded-2xl bg-[#FAF6EE] px-4 py-3 text-sm font-medium text-ink">
+                  <span className="h-2.5 w-2.5 shrink-0 rounded-full" style={{ background: HUES[i] }} />
+                  {k}
+                </li>
               ))}
-            </div>
-          </div>
-
-          <div className="lg:col-span-5 rounded-3xl p-6 sm:p-8 bg-gradient-to-br from-[#FFFDF9] via-white to-cream shadow-glass border border-ink/10 space-y-4">
-            <div className="flex items-center gap-3 border-b border-ink/10 pb-4">
-              <img src={school.logo} alt={school.name} className="h-12 w-auto object-contain" />
-              <div>
-                <h4 className="font-display font-bold text-base text-ink">{school.name}</h4>
-                <p className="text-xs text-ink-soft">{school.branchName}</p>
-              </div>
-            </div>
-
-            <div className="space-y-3 text-xs sm:text-sm text-ink-soft">
-              <div className="flex justify-between py-1 border-b border-ink/5">
-                <span className="font-medium">Founding Legacy:</span>
-                <span className="font-bold text-ink">{school.establishedYear || '13+ Years'}</span>
-              </div>
-              <div className="flex justify-between py-1 border-b border-ink/5">
-                <span className="font-medium">Curriculum:</span>
-                <span className="font-bold text-ink">Montessori Play-Way</span>
-              </div>
-              <div className="flex justify-between py-1 border-b border-ink/5">
-                <span className="font-medium">Admissions:</span>
-                <span className="font-bold text-leaf-deep">Ages 1.5 to 5.5 Years</span>
-              </div>
-              <div className="flex justify-between py-1 border-b border-ink/5">
-                <span className="font-medium">Location:</span>
-                <span className="font-bold text-ink truncate max-w-[200px]">{school.contact.area}</span>
-              </div>
-            </div>
-
+            </ul>
             <button
               onClick={onOpenEnquiry}
-              className="w-full mt-2 py-3 rounded-full text-xs font-bold text-white shadow-sm hover:opacity-95 transition-all"
-              style={{ backgroundColor: school.theme.primaryColor }}
+              className="inline-flex cursor-pointer items-center gap-2 rounded-full px-6 py-3 font-semibold text-white shadow-lg transition hover:-translate-y-0.5"
+              style={{ background: school.theme.primaryColor }}
             >
-              Book a Guided Campus Tour
+              Visit us <ArrowRight className="h-4 w-4" />
             </button>
           </div>
         </div>
 
-        {/* Facilities Section */}
-        <div id="facilities" className="pt-8 border-t border-ink/10">
-          <div className="max-w-2xl space-y-2 mb-10">
-            <h3 className="font-display text-2xl sm:text-3xl font-bold text-ink">
-              Campus Facilities &amp; Safe Spaces
-            </h3>
-            <p className="text-sm text-ink-soft">
-              Every square foot is tailored for tiny toddlers: rounded safety corners, sanitized play turf, and interactive curiosity nooks.
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            {school.facilities.map((fac, i) => (
-              <div
-                key={i}
-                className="p-6 rounded-2xl bg-[#FAF6EE] border border-ink/10 space-y-3 hover:bg-white hover:shadow-md transition-all"
-              >
-                <div className="h-10 w-10 rounded-xl bg-white shadow-xs flex items-center justify-center text-leaf-deep">
-                  <Building2 className="h-5 w-5" />
-                </div>
-                <h4 className="font-display font-bold text-base text-ink">{fac.name}</h4>
-                <p className="text-xs text-ink-soft leading-relaxed">{fac.description}</p>
-              </div>
-            ))}
+        {/* Facilities */}
+        <div id="facilities" className="mt-20">
+          <SectionHead word="Campus" title="A place to play" />
+          <div className="mt-10 grid grid-cols-2 gap-4 lg:grid-cols-4">
+            {school.facilities.map((f, i) => {
+              const Icon = ICONS[f.icon] ?? Sparkles;
+              const hue = HUES[(i + 2) % HUES.length];
+              return (
+                <Reveal key={f.name} delay={i * 0.07}>
+                  <div className="group flex h-full flex-col items-center rounded-[2rem] p-6 text-center transition hover:-translate-y-1.5" style={{ background: `${hue}1a`, border: `2px dotted ${hue}` }}>
+                    <span className="grid h-16 w-16 place-items-center rounded-2xl bg-white shadow-sm transition group-hover:rotate-6">
+                      <Icon className="h-8 w-8" style={{ color: hue }} />
+                    </span>
+                    <h3 className="mt-4 font-story text-base font-semibold leading-snug text-ink sm:text-lg">{f.name}</h3>
+                  </div>
+                </Reveal>
+              );
+            })}
           </div>
         </div>
       </div>

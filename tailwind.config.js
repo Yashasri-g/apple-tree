@@ -11,6 +11,8 @@ export default {
       },
       fontFamily: {
         display: ['Fredoka', 'system-ui', 'sans-serif'],
+        story: ['Fraunces', 'Georgia', 'serif'],
+        ui: ['Figtree', 'system-ui', 'sans-serif'],
         body: ['"DM Sans"', 'system-ui', 'sans-serif'],
       },
       boxShadow: {

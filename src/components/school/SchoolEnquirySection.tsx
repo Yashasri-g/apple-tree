@@ -39,12 +39,9 @@ export function SchoolEnquirySection({ school }: SchoolEnquirySectionProps) {
               >
                 {school.branchName} Admissions
               </span>
-              <h2 className="font-display text-3xl sm:text-4xl font-semibold text-ink tracking-tight">
-                Visit {school.shortName}
+              <h2 className="font-story text-4xl sm:text-5xl font-semibold text-ink tracking-tight">
+                Come say hello
               </h2>
-              <p className="text-sm sm:text-base text-ink-soft">
-                Schedule a personal campus walkthrough. Experience our playrooms, meet our teachers, and explore how our 13-year heritage nurtures your child.
-              </p>
             </div>
 
             <div className="space-y-3.5 rounded-3xl p-6 bg-[#FAF6EE] border border-ink/10 text-xs sm:text-sm text-ink">
@@ -105,7 +102,7 @@ export function SchoolEnquirySection({ school }: SchoolEnquirySectionProps) {
                 <div className="h-16 w-16 mx-auto rounded-full bg-leaf-soft text-leaf-deep flex items-center justify-center">
                   <CheckCircle2 className="h-10 w-10 text-leaf-deep" />
                 </div>
-                <h3 className="font-display font-bold text-2xl text-ink">
+                <h3 className="font-story font-bold text-2xl text-ink">
                   Enquiry Submitted Successfully!
                 </h3>
                 <p className="text-sm text-ink-soft max-w-md mx-auto leading-relaxed">
@@ -122,7 +119,7 @@ export function SchoolEnquirySection({ school }: SchoolEnquirySectionProps) {
             ) : (
               <form onSubmit={handleSubmit} className="space-y-5">
                 <div className="border-b border-ink/10 pb-4">
-                  <h3 className="font-display font-bold text-2xl text-ink">
+                  <h3 className="font-story font-bold text-2xl text-ink">
                     Apply for Admissions ({school.shortName})
                   </h3>
                   <p className="text-xs sm:text-sm text-ink-soft mt-1">
@@ -202,7 +199,7 @@ export function SchoolEnquirySection({ school }: SchoolEnquirySectionProps) {
                 <button
                   type="submit"
                   disabled={loading}
-                  className="w-full py-4 rounded-full font-display text-base font-bold text-white shadow-lg hover:shadow-xl transition-all cursor-pointer flex items-center justify-center gap-2"
+                  className="w-full py-4 rounded-full font-story text-base font-bold text-white shadow-lg hover:shadow-xl transition-all cursor-pointer flex items-center justify-center gap-2"
                   style={{ backgroundColor: school.theme.primaryColor }}
                 >
                   {loading ? (

@@ -1,163 +1,146 @@
-import { useState } from 'react';
-import { Clock, UserCheck, Sparkles, CheckCircle2, ArrowRight } from 'lucide-react';
-import type { SchoolSiteData, ClassOffering } from '../../data/schoolsData';
+import { motion } from 'framer-motion';
+import { Clock, ArrowRight } from 'lucide-react';
+import type { SchoolSiteData } from '../../data/schoolsData';
+import { Reveal, SectionHead, split } from './ui';
+
+const TRUNK = '#7A5230';
+const APPLE = '#E8383D';
+
+/** Five growth stages drawn on a 100-wide canvas, anchored to the ground (bottom). */
+function Plant({ stage, leaf }: { stage: 0 | 1 | 2 | 3 | 4; leaf: string }) {
+  const H = [34, 84, 132, 176, 214][stage];
+  const L = (x: number, y: number, r: number) => (
+    <ellipse cx={x} cy={y} rx="13" ry="6.5" fill={leaf} transform={`rotate(${r} ${x} ${y})`} />
+  );
+  return (
+    <motion.svg
+      viewBox={`0 0 100 ${H}`}
+      style={{ height: H, transformOrigin: '50% 100%' }}
+      className="w-24 overflow-visible sm:w-28"
+      initial={{ scaleY: 0, opacity: 0 }}
+      whileInView={{ scaleY: 1, opacity: 1 }}
+      viewport={{ once: true }}
+      transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
+      aria-hidden
+    >
+      {stage === 0 && (
+        <>
+          <ellipse cx="50" cy={H - 10} rx="12" ry="8" fill={TRUNK} />
+          <path d={`M50 ${H - 17} q-3 -6 0 -11`} stroke={leaf} strokeWidth="3" fill="none" strokeLinecap="round" />
+        </>
+      )}
+      {stage === 1 && (
+        <>
+          <path d={`M50 ${H} C50 ${H - 30} 50 ${H - 50} 50 8`} stroke="#4C8F3F" strokeWidth="4" fill="none" strokeLinecap="round" />
+          {L(36, 20, -28)}
+          {L(64, 12, 28)}
+        </>
+      )}
+      {stage === 2 && (
+        <>
+          <path d={`M50 ${H} C48 ${H - 40} 52 ${H - 80} 50 8`} stroke="#4C8F3F" strokeWidth="5" fill="none" strokeLinecap="round" />
+          {L(34, 24, -30)}
+          {L(66, 16, 30)}
+          {L(32, 56, -20)}
+          {L(68, 48, 20)}
+          {L(34, 90, -14)}
+          {L(66, 82, 14)}
+        </>
+      )}
+      {stage >= 3 && (
+        <>
+          <path d={`M44 ${H} L47 ${H * 0.45} L53 ${H * 0.45} L56 ${H} Z`} fill={TRUNK} />
+          {[
+            [50, 52, 34],
+            [30, 74, 26],
+            [70, 74, 26],
+            [50, 86, 24],
+          ].map(([x, y, r], i) => (
+            <circle key={i} cx={x} cy={stage === 3 ? y * 0.85 + 6 : y} r={stage === 3 ? r * 0.88 : r} fill={i % 2 ? '#3F8A3C' : leaf} />
+          ))}
+          {stage === 4 &&
+            [
+              [40, 50],
+              [62, 62],
+              [28, 78],
+              [72, 84],
+              [50, 90],
+            ].map(([x, y], i) => <circle key={i} cx={x} cy={y} r="5.5" fill={APPLE} />)}
+        </>
+      )}
+    </motion.svg>
+  );
+}
 
 interface WhatClassesProps {
   school: SchoolSiteData;
-  onSelectClass?: (classOffering: ClassOffering) => void;
+  onSelectClass: (classId: string) => void;
 }
 
 export function WhatClasses({ school, onSelectClass }: WhatClassesProps) {
-  const [selectedClassId, setSelectedClassId] = useState<string>(
-    school.classes[0]?.id || ''
-  );
-
-  const selectedClass =
-    school.classes.find((c) => c.id === selectedClassId) || school.classes[0];
+  const imgs = school.galleryImages;
+  const growth = school.classes.filter((c) => !c.id.startsWith('daycare'));
+  const extra = school.classes.find((c) => c.id.startsWith('daycare'));
+  const stages = growth.length >= 4 ? ([0, 1, 3, 4] as const) : ([0, 1, 2, 3, 4] as const).slice(0, growth.length);
+  const ground = '#6B4A2B';
 
   return (
-    <section id="what-classes" className="py-16 sm:py-24 px-5 sm:px-8 bg-white text-left">
+    <section id="what-classes" className="bg-white px-5 pb-20 pt-6 sm:px-8 sm:pb-28">
       <div className="mx-auto max-w-7xl">
-        {/* Section Heading */}
-        <div className="max-w-2xl space-y-3 mb-12">
-          <div className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-leaf-deep px-3 py-1 rounded-full bg-leaf/10">
-            <Sparkles className="h-3.5 w-3.5" />
-            <span>Programs &amp; Age Groups</span>
-          </div>
-          <h2 className="font-display text-3xl sm:text-4xl md:text-5xl font-semibold text-ink tracking-tight">
-            What Classes We Offer at {school.shortName}
-          </h2>
-          <p className="text-base sm:text-lg text-ink-soft">
-            Age-appropriate, joyful early learning stages designed around child curiosity, motor coordination, and primary school readiness.
-          </p>
-        </div>
+        <SectionHead word="Classes" title="Seed to apple tree" />
 
-        {/* Class Selection Tabs */}
-        <div className="flex flex-wrap gap-2.5 mb-10 pb-2 border-b border-ink/10">
-          {school.classes.map((cls) => {
-            const isSelected = cls.id === selectedClassId;
-            return (
-              <button
-                key={cls.id}
-                onClick={() => setSelectedClassId(cls.id)}
-                className={`px-5 py-2.5 rounded-full text-sm font-bold transition-all cursor-pointer flex items-center gap-2 ${
-                  isSelected
-                    ? 'text-white shadow-md'
-                    : 'bg-black/5 text-ink-soft hover:text-ink hover:bg-black/10'
-                }`}
-                style={{
-                  backgroundColor: isSelected ? school.theme.primaryColor : undefined,
-                }}
-              >
-                <span>{cls.name.split(' (')[0]}</span>
-                <span className="text-xs opacity-80">({cls.ageGroup})</span>
-              </button>
-            );
-          })}
-        </div>
-
-        {/* Active Class Highlight Card */}
-        {selectedClass && (
-          <div className="rounded-3xl p-6 sm:p-10 shadow-glass border border-ink/10 bg-gradient-to-br from-[#FFFDF9] via-white to-[#F9F5EC] grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-            {/* Left Column: Details */}
-            <div className="lg:col-span-7 space-y-5">
-              <div className="flex flex-wrap items-center gap-3">
-                <span
-                  className="px-3.5 py-1 rounded-full text-xs font-bold uppercase tracking-wider text-white shadow-2xs"
-                  style={{ backgroundColor: school.theme.primaryColor }}
-                >
-                  {selectedClass.badge}
-                </span>
-
-                <span className="inline-flex items-center gap-1.5 text-xs font-bold text-ink-soft bg-white px-3 py-1 rounded-full border border-ink/10 shadow-2xs">
-                  <UserCheck className="h-3.5 w-3.5 text-leaf-deep" />
-                  <span>Age: {selectedClass.ageGroup}</span>
-                </span>
-
-                <span className="inline-flex items-center gap-1.5 text-xs font-bold text-ink-soft bg-white px-3 py-1 rounded-full border border-ink/10 shadow-2xs">
-                  <Clock className="h-3.5 w-3.5 text-amber-600" />
-                  <span>{selectedClass.timings}</span>
-                </span>
-              </div>
-
-              <h3 className="font-display text-2xl sm:text-3xl font-bold text-ink">
-                {selectedClass.name}
-              </h3>
-
-              <p className="text-base text-ink-soft leading-relaxed">
-                {selectedClass.description}
-              </p>
-
-              {/* Weekly Highlights */}
-              <div className="space-y-2.5 pt-2">
-                <h4 className="text-xs font-bold uppercase tracking-wider text-ink">
-                  Key Activities &amp; Practical Routines:
-                </h4>
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                  {selectedClass.activities.map((act, i) => (
-                    <div
-                      key={i}
-                      className="flex items-start gap-2 text-xs sm:text-sm font-medium text-ink bg-white/80 p-2.5 rounded-xl border border-ink/5"
-                    >
-                      <CheckCircle2 className="h-4 w-4 text-leaf-deep shrink-0 mt-0.5" />
-                      <span>{act}</span>
+        {/* Staircase: every class grows taller on one shared ground line */}
+        <div className="mt-14">
+          <div className="relative">
+            {/* dotted growth trail linking the classes */}
+            <svg viewBox="0 0 100 100" preserveAspectRatio="none" className="pointer-events-none absolute inset-0 hidden h-full w-full lg:block" aria-hidden>
+              <path d="M12.5 51 C 22 40, 28 38, 37.5 43 S 52 22, 62.5 28 S 80 12, 87.5 22" fill="none" stroke={school.theme.primaryColor} strokeOpacity=".55" strokeWidth="3" strokeDasharray="0.1 7" strokeLinecap="round" vectorEffect="non-scaling-stroke" />
+            </svg>
+          <div className="relative grid grid-cols-2 items-end gap-x-4 gap-y-10 lg:grid-cols-4 lg:gap-x-8">
+            {growth.map((c, i) => {
+              const { title, sub } = split(c.name);
+              const age = c.ageGroup.replace(/\s*Years?/i, '').replace(/\s/g, '');
+              return (
+                <Reveal key={c.id} delay={i * 0.1} className="flex flex-col items-center">
+                  <button onClick={() => onSelectClass(c.id)} className="group w-full max-w-[17rem] cursor-pointer text-center">
+                    <div className="relative mx-auto aspect-square w-full overflow-hidden shadow-lg" style={{ borderRadius: i % 2 ? '58% 42% 55% 45% / 48% 55% 45% 52%' : '45% 55% 42% 58% / 55% 45% 55% 45%' }}>
+                      <img src={imgs[i % imgs.length]?.url} alt={title} loading="lazy" className="h-full w-full object-cover transition duration-700 group-hover:scale-110" />
                     </div>
-                  ))}
-                </div>
-              </div>
-
-              {/* Focus Areas Pills */}
-              <div className="pt-2 flex flex-wrap items-center gap-2">
-                <span className="text-xs font-bold text-ink-soft">Core Growth:</span>
-                {selectedClass.focusAreas.map((fa, i) => (
-                  <span
-                    key={i}
-                    className="text-xs font-semibold px-2.5 py-1 rounded-full bg-cream text-ink border border-ink/10"
-                  >
-                    {fa}
-                  </span>
-                ))}
-              </div>
-
-              <div className="pt-4">
-                <button
-                  onClick={() => onSelectClass?.(selectedClass)}
-                  className="px-6 py-3 rounded-full text-sm font-bold text-white shadow-md hover:opacity-95 transition-all flex items-center gap-2 cursor-pointer"
-                  style={{ backgroundColor: school.theme.primaryColor }}
-                >
-                  <span>Enquire for {selectedClass.name.split(' (')[0]}</span>
-                  <ArrowRight className="h-4 w-4" />
-                </button>
-              </div>
-            </div>
-
-            {/* Right Column: Class Snapshot Cards */}
-            <div className="lg:col-span-5 grid grid-cols-2 gap-3.5">
-              <div className="p-4 rounded-2xl bg-white shadow-sm border border-ink/10 space-y-2">
-                <div className="text-2xl font-display font-semibold text-ink">1:10</div>
-                <div className="text-xs font-bold text-ink">Teacher Ratio</div>
-                <p className="text-[11px] text-ink-soft">Close personalized attention for every child.</p>
-              </div>
-
-              <div className="p-4 rounded-2xl bg-white shadow-sm border border-ink/10 space-y-2">
-                <div className="text-2xl font-display font-semibold text-ink">100%</div>
-                <div className="text-xs font-bold text-ink">Play-Based</div>
-                <p className="text-[11px] text-ink-soft">Zero rote memorization; stress-free learning.</p>
-              </div>
-
-              <div className="p-4 rounded-2xl bg-white shadow-sm border border-ink/10 space-y-2">
-                <div className="text-2xl font-display font-semibold text-ink">Daily</div>
-                <div className="text-xs font-bold text-ink">Outdoor Play</div>
-                <p className="text-[11px] text-ink-soft">Fresh air, motor skills, and garden discovery.</p>
-              </div>
-
-              <div className="p-4 rounded-2xl bg-white shadow-sm border border-ink/10 space-y-2">
-                <div className="text-2xl font-display font-semibold text-ink">CCTV</div>
-                <div className="text-xs font-bold text-ink">Campus Safety</div>
-                <p className="text-[11px] text-ink-soft">Verified visitor access &amp; monitored spaces.</p>
-              </div>
-            </div>
+                    <h3 className="mt-4 font-story text-2xl font-semibold leading-tight text-ink">{title}</h3>
+                    <p className="mt-1 text-sm font-semibold" style={{ color: school.theme.primaryColor }}>
+                      {age} yrs
+                    </p>
+                    {sub && <p className="text-xs text-ink-soft">{sub}</p>}
+                    <p className="mt-2 inline-flex items-center gap-1.5 rounded-full bg-black/5 px-3 py-1 text-xs font-medium text-ink">
+                      <Clock className="h-3 w-3" />
+                      {c.timings.replace(/\s*(AM|PM)/gi, (m) => m.trim().toLowerCase()).replace(/\s+/g, '')}
+                    </p>
+                  </button>
+                  <div className="mt-5">
+                    <Plant stage={stages[i] ?? 4} leaf={school.theme.accentColor} />
+                  </div>
+                </Reveal>
+              );
+            })}
           </div>
+          </div>
+          {/* shared ground line */}
+          <div className="-mt-1 h-3 rounded-full" style={{ background: ground }} />
+          <div className="mx-auto h-2 w-[96%] rounded-b-full" style={{ background: `${ground}55` }} />
+        </div>
+
+        {extra && (
+          <Reveal className="mt-10">
+            <button
+              onClick={() => onSelectClass(extra.id)}
+              className="mx-auto flex cursor-pointer items-center gap-4 rounded-full border-2 border-dashed px-6 py-3 text-left transition hover:-translate-y-0.5"
+              style={{ borderColor: school.theme.primaryColor }}
+            >
+              <span className="font-story text-lg font-semibold text-ink">After-school club</span>
+              <span className="text-sm text-ink-soft">{extra.timings.replace(/\s*(AM|PM)/gi, (m) => m.trim().toLowerCase()).replace(/\s+/g, '')}</span>
+              <ArrowRight className="h-4 w-4" style={{ color: school.theme.primaryColor }} />
+            </button>
+          </Reveal>
         )}
       </div>
     </section>

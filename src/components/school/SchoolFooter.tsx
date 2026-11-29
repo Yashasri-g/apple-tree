@@ -32,7 +32,7 @@ export function SchoolFooter({ school, onNavigateSection, onOpenEnquiry }: Schoo
                 />
               </div>
               <div>
-                <h3 className="font-display font-bold text-lg text-white">{school.name}</h3>
+                <h3 className="font-story font-bold text-lg text-white">{school.name}</h3>
                 <p className="text-xs text-cream/70">{school.branchName}</p>
               </div>
             </div>
@@ -59,7 +59,7 @@ export function SchoolFooter({ school, onNavigateSection, onOpenEnquiry }: Schoo
 
           {/* Col 2: Navigation Links */}
           <div className="md:col-span-3 space-y-3">
-            <h4 className="font-display font-bold text-sm uppercase tracking-wider text-white">
+            <h4 className="font-story font-bold text-sm uppercase tracking-wider text-white">
               {school.shortName} Sections
             </h4>
             <ul className="space-y-2 text-sm text-cream/75">
@@ -116,7 +116,7 @@ export function SchoolFooter({ school, onNavigateSection, onOpenEnquiry }: Schoo
 
           {/* Col 3: Contact & Location */}
           <div className="md:col-span-4 space-y-3">
-            <h4 className="font-display font-bold text-sm uppercase tracking-wider text-white">
+            <h4 className="font-story font-bold text-sm uppercase tracking-wider text-white">
               Campus Location
             </h4>
             <div className="space-y-2.5 text-xs sm:text-sm text-cream/80">
