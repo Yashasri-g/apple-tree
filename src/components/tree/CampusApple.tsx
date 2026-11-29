@@ -79,12 +79,13 @@ export function CampusApple({ campus, position, isVisible, delay = 0, onSelect, 
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ delay: delay + 0.3, duration: 0.6 }}
-        className={`pointer-events-none absolute flex items-center gap-2 whitespace-nowrap ${labelPos}`}
+        onClick={() => onSelect(campus)}
+        className={`absolute flex cursor-pointer items-center gap-2 whitespace-nowrap ${labelPos}`}
       >
         {side !== 'top' && (
           <span className="block h-px w-6 sm:w-9 max-sm:hidden" style={{ background: soon ? 'rgba(31,42,34,.25)' : 'rgba(154,107,20,.6)' }} />
         )}
-        <span className="block rounded-lg border border-ink/5 bg-white/90 px-3 py-1.5 shadow-sm backdrop-blur-md">
+        <span className="block rounded-lg border border-ink/5 bg-white/90 px-3 py-1.5 shadow-sm backdrop-blur-md transition-shadow hover:shadow-md">
           <span
             className="block leading-none"
             style={{ ...serif, fontSize: 'clamp(15px, 1.7vw, 22px)', fontWeight: 500, color: soon ? 'rgba(31,42,34,.6)' : INK }}
