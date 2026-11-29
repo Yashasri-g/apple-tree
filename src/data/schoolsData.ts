@@ -87,6 +87,16 @@ export interface SchoolSiteData {
     paragraphs: string[];
     keyPoints: string[];
   };
+  /** Short, visual-first copy for the active school sites. */
+  visual?: {
+    headline: string; // first line(s) of the hero headline
+    accent: string; // italic red word that ends the headline
+    admissions: string; // pill above the headline
+    stamp: [string, string]; // round badge on the hero photo
+    years?: { value: string; label: string };
+    alumni?: string;
+    highlights: string[]; // three short tick lines in the story section
+  };
 }
 
 export const SCHOOLS_DATA: Record<SchoolBranchId, SchoolSiteData> = {
@@ -107,6 +117,15 @@ export const SCHOOLS_DATA: Record<SchoolBranchId, SchoolSiteData> = {
     heroSubheadline:
       'The foundational campus of AppleTree School on Yellama Gutta Road. Rooted in child-first safety, verified 4.6★ parental trust, and experienced educators who treat every toddler like family.',
     heritageBadge: 'Root Campus • 13+ Yrs Heritage',
+    visual: {
+      headline: 'Where little ones',
+      accent: 'bloom.',
+      admissions: 'Admissions open · 2026-27',
+      stamp: ['Since', '2013'],
+      years: { value: '13+', label: 'Years' },
+      alumni: '1500+',
+      highlights: ['Play-based Montessori', 'Safe, CCTV-watched campus', 'Warm, trained teachers'],
+    },
     rating: { score: 4.6, reviews: 5, source: 'Google Verified' },
     contact: {
       address: '5-11-726, Yellama Gutta Road, Nizamabad, Telangana – 503001',
@@ -355,6 +374,14 @@ export const SCHOOLS_DATA: Record<SchoolBranchId, SchoolSiteData> = {
     heroSubheadline:
       'Like an apple produced from the tree, Apple School blossomed from our trusted 13-year foundation to light up Pragathi Nagar (Gangasthan). Offering modern play spaces, experiential learning, and certified preschool care.',
     heritageBadge: 'Blossomed Sister Campus • 13 Yrs Pedagogy',
+    visual: {
+      headline: 'Where little ones',
+      accent: 'bloom.',
+      admissions: 'Admissions open · 2026-27',
+      stamp: ['AppleTree', 'family'],
+      years: { value: '13', label: 'Yrs pedagogy' },
+      highlights: ['Play-based learning', 'Safe, CCTV-watched campus', 'Warm, trained teachers'],
+    },
     rating: { score: 4.8, reviews: 12, source: 'Parent Reviews' },
     contact: {
       address: 'Behind Murali Krishna Mandir, Pragathi Nagar / Gangasthan, Nizamabad, Telangana – 503002',

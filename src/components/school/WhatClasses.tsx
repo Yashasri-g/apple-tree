@@ -1,6 +1,7 @@
-import { motion } from 'framer-motion';
-import { Clock, ArrowRight } from 'lucide-react';
-import type { SchoolSiteData } from '../../data/schoolsData';
+import { useState, useEffect } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
+import { Clock, ArrowRight, X } from 'lucide-react';
+import type { SchoolSiteData, ClassOffering } from '../../data/schoolsData';
 import { Reveal, SectionHead, split } from './ui';
 
 const TRUNK = '#7A5230';
@@ -83,6 +84,16 @@ export function WhatClasses({ school, onSelectClass }: WhatClassesProps) {
   const extra = school.classes.find((c) => c.id.startsWith('daycare'));
   const stages = growth.length >= 4 ? ([0, 1, 3, 4] as const) : ([0, 1, 2, 3, 4] as const).slice(0, growth.length);
   const ground = '#6B4A2B';
+  const [detail, setDetail] = useState<{ c: ClassOffering; img: string } | null>(null);
+  useEffect(() => {
+    if (!detail) return;
+    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && setDetail(null);
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [detail]);
+  const n = growth.length;
+  // x of each column centre (%) and rough photo-centre heights for the dotted trail; only drawn for four classes
+  const trail = n === 4 ? 'M12.5 51 C 22 40, 28 38, 37.5 43 S 52 22, 62.5 28 S 80 12, 87.5 22' : null;
 
   return (
     <section id="what-classes" className="bg-white px-5 pb-20 pt-6 sm:px-8 sm:pb-28">
@@ -93,16 +104,16 @@ export function WhatClasses({ school, onSelectClass }: WhatClassesProps) {
         <div className="mt-14">
           <div className="relative">
             {/* dotted growth trail linking the classes */}
-            <svg viewBox="0 0 100 100" preserveAspectRatio="none" className="pointer-events-none absolute inset-0 hidden h-full w-full lg:block" aria-hidden>
-              <path d="M12.5 51 C 22 40, 28 38, 37.5 43 S 52 22, 62.5 28 S 80 12, 87.5 22" fill="none" stroke={school.theme.primaryColor} strokeOpacity=".55" strokeWidth="3" strokeDasharray="0.1 7" strokeLinecap="round" vectorEffect="non-scaling-stroke" />
-            </svg>
+            {trail && <svg viewBox="0 0 100 100" preserveAspectRatio="none" className="pointer-events-none absolute inset-0 hidden h-full w-full lg:block" aria-hidden>
+              <path d={trail} fill="none" stroke={school.theme.primaryColor} strokeOpacity=".55" strokeWidth="3" strokeDasharray="0.1 7" strokeLinecap="round" vectorEffect="non-scaling-stroke" />
+            </svg>}
           <div className="relative grid grid-cols-2 items-end gap-x-4 gap-y-10 lg:grid-cols-4 lg:gap-x-8">
             {growth.map((c, i) => {
               const { title, sub } = split(c.name);
               const age = c.ageGroup.replace(/\s*Years?/i, '').replace(/\s/g, '');
               return (
                 <Reveal key={c.id} delay={i * 0.1} className="flex flex-col items-center">
-                  <button onClick={() => onSelectClass(c.id)} className="group w-full max-w-[17rem] cursor-pointer text-center">
+                  <button onClick={() => setDetail({ c, img: imgs[i % imgs.length]?.url })} className="group w-full max-w-[17rem] cursor-pointer text-center">
                     <div className="relative mx-auto aspect-square w-full overflow-hidden shadow-lg" style={{ borderRadius: i % 2 ? '58% 42% 55% 45% / 48% 55% 45% 52%' : '45% 55% 42% 58% / 55% 45% 55% 45%' }}>
                       <img src={imgs[i % imgs.length]?.url} alt={title} loading="lazy" className="h-full w-full object-cover transition duration-700 group-hover:scale-110" />
                     </div>
@@ -132,7 +143,7 @@ export function WhatClasses({ school, onSelectClass }: WhatClassesProps) {
         {extra && (
           <Reveal className="mt-10">
             <button
-              onClick={() => onSelectClass(extra.id)}
+              onClick={() => setDetail({ c: extra, img: imgs[imgs.length - 1]?.url })}
               className="mx-auto flex cursor-pointer items-center gap-4 rounded-full border-2 border-dashed px-6 py-3 text-left transition hover:-translate-y-0.5"
               style={{ borderColor: school.theme.primaryColor }}
             >
@@ -143,6 +154,62 @@ export function WhatClasses({ school, onSelectClass }: WhatClassesProps) {
           </Reveal>
         )}
       </div>
+
+      <AnimatePresence>
+        {detail && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            className="fixed inset-0 z-[70] grid place-items-center bg-black/60 p-4 backdrop-blur-sm"
+            onClick={() => setDetail(null)}
+            role="dialog"
+            aria-modal="true"
+            aria-label={detail.c.name}
+          >
+            <motion.div
+              initial={{ y: 24, scale: 0.97 }}
+              animate={{ y: 0, scale: 1 }}
+              exit={{ y: 12, opacity: 0 }}
+              transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
+              className="relative max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-[2rem] bg-white shadow-2xl"
+              onClick={(e) => e.stopPropagation()}
+            >
+              <img src={detail.img} alt="" className="h-48 w-full object-cover sm:h-60" />
+              <button onClick={() => setDetail(null)} aria-label="Close" className="absolute right-3 top-3 grid h-10 w-10 cursor-pointer place-items-center rounded-full bg-white/90 text-ink">
+                <X className="h-5 w-5" />
+              </button>
+              <div className="p-6 sm:p-8">
+                <span className="rounded-full px-3 py-1 text-xs font-semibold text-white" style={{ background: school.theme.primaryColor }}>{detail.c.badge}</span>
+                <h3 className="mt-3 font-story text-3xl font-semibold text-ink">{split(detail.c.name).title}</h3>
+                <p className="mt-1 text-sm text-ink-soft">
+                  {detail.c.ageGroup} · {detail.c.timings}
+                </p>
+                <p className="mt-4 text-ink-soft">{detail.c.description}</p>
+                <div className="mt-5 flex flex-wrap gap-2">
+                  {detail.c.activities.map((a) => (
+                    <span key={a} className="rounded-full bg-black/5 px-3 py-1.5 text-sm text-ink">{a}</span>
+                  ))}
+                </div>
+                {detail.c.focusAreas.length > 0 && (
+                  <div className="mt-4 flex flex-wrap gap-2">
+                    {detail.c.focusAreas.map((f) => (
+                      <span key={f} className="rounded-full border-2 border-dotted px-3 py-1 text-xs font-semibold" style={{ borderColor: school.theme.primaryColor, color: school.theme.primaryColor }}>{f}</span>
+                    ))}
+                  </div>
+                )}
+                <button
+                  onClick={() => { const id = detail.c.id; setDetail(null); onSelectClass(id); }}
+                  className="mt-7 inline-flex cursor-pointer items-center gap-2 rounded-full px-7 py-3.5 font-semibold text-white shadow-lg transition hover:-translate-y-0.5"
+                  style={{ background: school.theme.primaryColor }}
+                >
+                  Enquire for this class <ArrowRight className="h-4 w-4" />
+                </button>
+              </div>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </section>
   );
 }

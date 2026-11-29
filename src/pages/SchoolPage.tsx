@@ -20,6 +20,17 @@ export function SchoolPage() {
   const { openEnquiry } = useEnquiry();
   const [activeSection, setActiveSection] = useState('home');
 
+  // School pages use Fraunces + Figtree; load them only here, not on the tree page.
+  useEffect(() => {
+    if (document.getElementById('school-fonts')) return;
+    const l = document.createElement('link');
+    l.id = 'school-fonts';
+    l.rel = 'stylesheet';
+    l.href =
+      'https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,600,100,1;1,9..144,500,100,1&family=Figtree:wght@400;500;600;700&display=swap';
+    document.head.appendChild(l);
+  }, []);
+
   // Resolve school data from slug (direct ID match or alias match)
   const school: SchoolSiteData | undefined = (() => {
     if (!slug) return undefined;
@@ -158,7 +169,7 @@ export function SchoolPage() {
       {/* Always-visible CTA */}
       <button
         onClick={handleOpenEnquiry}
-        className="fixed bottom-5 right-5 z-40 inline-flex cursor-pointer items-center gap-2 rounded-full px-5 py-3.5 text-sm font-semibold text-white shadow-xl transition hover:-translate-y-0.5"
+        className={`fixed bottom-5 right-5 z-40 inline-flex cursor-pointer items-center gap-2 rounded-full px-5 py-3.5 text-sm font-semibold text-white shadow-xl transition hover:-translate-y-0.5 ${activeSection === 'contact' ? 'pointer-events-none translate-y-4 opacity-0' : ''}`}
         style={{ background: school.theme.primaryColor }}
       >
         <MessageCircle className="h-4 w-4" />

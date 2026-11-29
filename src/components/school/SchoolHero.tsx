@@ -11,6 +11,7 @@ interface SchoolHeroProps {
 
 export function SchoolHero({ school, onOpenEnquiry, onExploreClasses }: SchoolHeroProps) {
   const p = school.theme.primaryColor;
+  const v = school.visual;
   const imgs = school.galleryImages;
   const big = imgs[0]?.url;
   const a = imgs[1]?.url;
@@ -34,7 +35,7 @@ export function SchoolHero({ school, onOpenEnquiry, onExploreClasses }: SchoolHe
             className="inline-flex items-center gap-2 rounded-full bg-white px-4 py-1.5 text-xs font-semibold shadow-sm"
             style={{ color: p }}
           >
-            <span className="h-2 w-2 rounded-full bg-[#F45B65]" /> Admissions open · 2026-27
+            <span className="h-2 w-2 rounded-full bg-[#F45B65]" /> {v?.admissions ?? 'Admissions open'}
           </motion.p>
 
           <motion.h1
@@ -43,8 +44,8 @@ export function SchoolHero({ school, onOpenEnquiry, onExploreClasses }: SchoolHe
             transition={{ duration: 0.6, delay: 0.05 }}
             className="mt-5 font-story text-5xl font-semibold leading-[1.05] tracking-tight text-ink sm:text-6xl lg:text-7xl"
           >
-            Where little <br />
-            ones <em className="font-medium italic" style={{ color: '#E8383D', fontVariationSettings: '"SOFT" 100, "WONK" 1' }}>bloom.</em>
+            {v?.headline ?? school.shortName} <br />
+            <em className="font-medium italic" style={{ color: '#E8383D', fontVariationSettings: '"SOFT" 100, "WONK" 1' }}>{v?.accent ?? ''}</em>
           </motion.h1>
 
           <motion.div
@@ -73,7 +74,7 @@ export function SchoolHero({ school, onOpenEnquiry, onExploreClasses }: SchoolHe
 
           <div className="mt-10 flex flex-wrap gap-3">
             {[
-              { icon: <span className="font-story text-lg font-semibold">13+</span>, label: 'Years' },
+              ...(v?.years ? [{ icon: <span className="font-story text-lg font-semibold">{v.years.value}</span>, label: v.years.label }] : []),
               { icon: <Star className="h-4 w-4 fill-[#F4B740] text-[#F4B740]" />, label: `${school.rating?.score ?? 4.6} Google` },
               { icon: <ShieldCheck className="h-4 w-4 text-[#3FB0A5]" />, label: 'CCTV safe' },
             ].map((c) => (
@@ -103,7 +104,9 @@ export function SchoolHero({ school, onOpenEnquiry, onExploreClasses }: SchoolHe
             transition={{ repeat: Infinity, duration: 3.6, ease: 'easeInOut' }}
             className="absolute -left-2 bottom-8 grid h-20 w-20 place-items-center rounded-full bg-[#F45B65] text-center font-story text-xs font-semibold leading-tight text-white shadow-xl sm:-left-6 sm:h-24 sm:w-24 sm:text-sm"
           >
-            {school.id === 'appletree-school' ? (<>Since<br />2013</>) : (<>AppleTree<br />family</>)}
+            {v?.stamp[0]}
+            <br />
+            {v?.stamp[1]}
           </motion.div>
         </div>
       </div>

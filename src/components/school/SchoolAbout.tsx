@@ -12,9 +12,9 @@ interface SchoolAboutProps {
 export function SchoolAbout({ school, onOpenEnquiry }: SchoolAboutProps) {
   const imgs = school.galleryImages;
   const stats = [
-    { n: '13+', l: 'Years' },
-    { n: '1500+', l: 'Alumni' },
-    { n: `${school.rating?.score ?? 4.6}★`, l: 'Google' },
+    ...(school.visual?.years ? [{ n: school.visual.years.value, l: school.visual.years.label }] : []),
+    ...(school.visual?.alumni ? [{ n: school.visual.alumni, l: 'Alumni' }] : []),
+    ...(school.rating ? [{ n: `${school.rating.score}★`, l: 'Google' }] : []),
   ];
 
   return (
@@ -33,10 +33,10 @@ export function SchoolAbout({ school, onOpenEnquiry }: SchoolAboutProps) {
           </Reveal>
 
           <div className="space-y-4 lg:col-span-5">
-            <div className="grid grid-cols-3 gap-3">
+            <div className="flex gap-3">
               {stats.map((s, i) => (
                 <Reveal key={s.l} delay={i * 0.08}>
-                  <div className="rounded-3xl p-4 text-center" style={{ background: `${HUES[i]}1f` }}>
+                  <div className="flex-1 rounded-3xl p-4 text-center" style={{ background: `${HUES[i]}1f` }}>
                     <div className="font-story text-3xl font-semibold sm:text-4xl" style={{ color: HUES[i] }}>{s.n}</div>
                     <div className="mt-0.5 text-xs font-medium text-ink-soft">{s.l}</div>
                   </div>
@@ -44,7 +44,7 @@ export function SchoolAbout({ school, onOpenEnquiry }: SchoolAboutProps) {
               ))}
             </div>
             <ul className="space-y-2.5">
-              {['Play-based Montessori', 'Safe, CCTV-watched campus', 'Warm, trained teachers'].map((k, i) => (
+              {(school.visual?.highlights ?? []).map((k, i) => (
                 <li key={k} className="flex items-center gap-3 rounded-2xl bg-[#FAF6EE] px-4 py-3 text-sm font-medium text-ink">
                   <span className="h-2.5 w-2.5 shrink-0 rounded-full" style={{ background: HUES[i] }} />
                   {k}

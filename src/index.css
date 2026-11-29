@@ -87,10 +87,12 @@
 .tree-twinkle { animation: tree-twinkle var(--dur, 6s) ease-in-out var(--del, 0s) infinite; }
 @media (prefers-reduced-motion: reduce) { .tree-twinkle { animation: none; } }
 
-/* School sites: storybook display face (beats the global h1–h4 rule) */
-.font-story, h1.font-story, h2.font-story, h3.font-story, h4.font-story {
-  font-family: 'Fraunces', Georgia, serif;
-  font-variation-settings: 'SOFT' 100, 'WONK' 1;
-  line-height: 1.08;
-  letter-spacing: -0.015em;
+/* School sites: storybook display face. In the components layer so Tailwind utilities (leading-*, tracking-*) still win. */
+@layer components {
+  .font-story {
+    font-family: 'Fraunces', Georgia, serif;
+    font-variation-settings: 'SOFT' 100, 'WONK' 1;
+    line-height: 1.1;
+    letter-spacing: -0.01em;
+  }
 }
